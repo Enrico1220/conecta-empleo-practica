@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+  <title>Conecta Empleo | Prototipo de práctica</title>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="mast">
+    <div class="shell">
+      <p class="brand">Conecta Empleo <span>Prototipo de práctica</span></p>
+      <nav aria-label="Segmentos">
+        <a href="#estudiantes">Estudiantes</a>
+        <a href="#profesionales">Profesionales</a>
+        <a href="#transicion">Transición</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="shell" tabindex="-1">
+    <section id="estudiantes" aria-labelledby="titulo-s1">
+      <div class="intro">
+        <h1 id="titulo-s1" tabindex="-1">Prácticas y primeros empleos</h1>
+        <p>Encuentra una oportunidad, revisa la fecha de cierre y decide cuándo postular.</p>
+      </div>
+      <div class="layout">
+        <div>
+          <form id="filtros" class="card">
+            <h2>Buscar oportunidades</h2>
+            <div class="fields">
+              <label>Puesto o empresa<input name="buscar" type="search" placeholder="Ej. desarrollo web"></label>
+              <label>Modalidad<select name="modalidad"><option>Todas</option><option>Híbrido</option><option>Remoto</option></select></label>
+              <label>Tipo<select name="tipo"><option>Todos</option><option>Práctica</option><option>Primer empleo</option></select></label>
+            </div>
+            <div class="actions"><button>Buscar</button><button type="reset" class="secondary">Limpiar filtros</button></div>
+          </form>
+          <div id="ofertas" class="stack" aria-label="Ofertas"></div>
+        </div>
+        <aside aria-label="Preferencias y seguimiento">
+          <section class="card ai">
+            <p class="tag">Simulación de IA</p>
+            <h2>Recomendaciones de prácticas</h2>
+            <label class="check"><input id="recomendar" type="checkbox" checked> Mostrar recomendaciones</label>
+            <div id="panel-recomendacion">
+              <label>Interés preferido<select id="interes"><option>Desarrollo web</option><option>Diseño UX</option></select></label>
+              <p id="recomendacion"></p>
+              <button id="abrir-recomendacion" class="secondary">Ver oferta sugerida</button>
+              <button id="descartar" class="secondary">No me interesa</button>
+            </div>
+          </section>
+          <section class="card"><h2>Guardados y seguimiento</h2><div id="seguimiento-s1"></div></section>
+        </aside>
+      </div>
+    </section>
+    <section id="profesionales" aria-labelledby="titulo-s2" hidden>
+      <div class="intro">
+        <h1 id="titulo-s2" tabindex="-1">Compara ofertas profesionales</h1>
+        <p>Contrasta condiciones, revisa requisitos y guarda el estado de tu proceso.</p>
+      </div>
+      <div class="layout">
+        <div>
+          <section class="card">
+            <h2>Comparador de ofertas</h2>
+            <div class="fields">
+              <label>Modalidad<select id="modalidad-pro"><option>Todas</option><option>Híbrido</option><option>Remoto</option></select></label>
+              <label>Sueldo mínimo mensual<select id="sueldo"><option value="0">Sin mínimo</option><option value="6500">S/ 6 500</option><option value="7500">S/ 7 500</option></select></label>
+            </div>
+            <fieldset><legend>Ofertas para comparar</legend><div id="seleccion"></div></fieldset>
+            <div id="comparacion"></div>
+          </section>
+          <section class="card"><h2>Seguimiento de procesos</h2><div id="seguimiento-s2"></div></section>
+        </div>
+        <aside class="card ai" aria-label="Verificación de requisitos">
+          <p class="tag">Simulación de IA</p>
+          <h2>Verifica los requisitos</h2>
+          <form id="compatibilidad">
+            <label>Oferta<select id="oferta-pro"><option value="datos">Analista de datos sénior</option><option value="bi">Líder de BI</option></select></label>
+            <fieldset>
+              <legend>Competencias declaradas</legend>
+              <label class="check"><input type="checkbox" name="competencia" value="SQL" checked> SQL</label>
+              <label class="check"><input type="checkbox" name="competencia" value="Python"> Python</label>
+              <label class="check"><input type="checkbox" name="competencia" value="Power BI"> Power BI</label>
+            </fieldset>
+            <button>Verificar requisitos</button>
+          </form>
+          <div id="verificacion"></div>
+          <details><summary>Consultar requisitos de la oferta</summary><p id="requisitos-originales"></p></details>
+          <button id="postular-pro" class="secondary">Revisar postulación</button>
+        </aside>
+      </div>
+    </section>
+    <section id="transicion" aria-labelledby="titulo-s3" hidden>
+      <div class="intro">
+        <h1 id="titulo-s3" tabindex="-1">Explora un nuevo sector</h1>
+        <p>Reconoce lo que ya sabes y elige una ruta que encaje con tu objetivo.</p>
+      </div>
+      <div class="layout">
+        <div>
+          <section class="card">
+            <h2>Tus habilidades transferibles</h2>
+            <form id="habilidades">
+              <fieldset><legend>Selecciona las habilidades que ya utilizas</legend>
+                <label class="check"><input type="checkbox" name="habilidad" value="Excel" checked> Excel</label>
+                <label class="check"><input type="checkbox" name="habilidad" value="Comunicación"> Comunicación</label>
+                <label class="check"><input type="checkbox" name="habilidad" value="Investigación"> Investigación</label>
+              </fieldset>
+              <button>Evaluar habilidades</button>
+            </form>
+            <p id="evaluacion">Selecciona habilidades para ver cómo se trasladan a tu objetivo.</p>
+          </section>
+          <section class="card">
+            <h2>Oportunidades en nuevos sectores</h2>
+            <div class="fields">
+              <label>Sector<select id="sector"><option>Todos</option><option>Análisis de datos</option><option>Diseño UX</option></select></label>
+              <label>Habilidad de entrada<select id="entrada"><option>Todas</option><option>Excel</option><option>Investigación</option></select></label>
+            </div>
+            <div id="nuevas-ofertas"></div>
+          </section>
+        </div>
+        <aside class="card ai" aria-label="Orientación y ruta de aprendizaje">
+          <p class="tag">Simulación de IA</p>
+          <h2>Ruta de aprendizaje</h2>
+          <label>Objetivo profesional<select id="objetivo"><option>Análisis de datos</option><option>Diseño UX</option></select></label>
+          <p id="motivo-ruta"></p>
+          <div id="ruta"></div>
+          <div class="actions"><button id="alternativa" class="secondary">Ver ruta alternativa</button><button id="guardar-ruta">Guardar ruta</button></div>
+          <p id="ruta-guardada"></p>
+        </aside>
+      </div>
+    </section>
+    <noscript><p>Activa JavaScript para usar los filtros y las interacciones de práctica.</p></noscript>
+    <p id="estado" class="status" role="status"></p>
+  </main>
+  <dialog id="postulacion" aria-labelledby="titulo-dialogo">
+    <form id="form-postular">
+      <h2 id="titulo-dialogo">Revisar postulación</h2>
+      <p id="resumen-postulacion"></p>
+      <label class="check"><input id="revisado" type="checkbox" required> Revisé el perfil de ejemplo y la oferta</label>
+      <div class="actions"><button>Confirmar simulación</button><button type="button" id="cancelar" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  <footer class="shell">Práctica EB1 HCI 2026-20. Los datos y las postulaciones son ficticios.</footer>
+</body>
+</html>
